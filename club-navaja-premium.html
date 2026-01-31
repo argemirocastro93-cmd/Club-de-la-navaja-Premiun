@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Club de la Navaja - Barbería Premium en Cúcuta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --noir: #0a0a0a;
+            --cream: #f4f1ea;
+            --gold: #d4af37;
+            --copper: #b87333;
+            --charcoal: #2a2a2a;
+            --smoke: #4a4a4a;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--noir);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--noir);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-razor {
+            font-size: 5rem;
+            animation: razorSpin 2s infinite;
+        }
+
+        @keyframes razorSpin {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .loader-text {
+            margin-top: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, var(--gold) 35px, var(--gold) 36px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, var(--gold) 35px, var(--gold) 36px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.7);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--copper), var(--gold));
+            background-size: 200% 100%;
+            padding: 0.8rem;
+            text-align: center;
+            z-index: 998;
+            animation: gradientSlide 3s linear infinite;
+            margin-top: 80px;
+        }
+
+        @keyframes gradientSlide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .promo-banner p {
+            color: var(--noir);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '🪒';
+            position: absolute;
+            right: -35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            animation: rotate 3s infinite ease-in-out;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-50%) rotate(180deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/fachada.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1000px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--copper) 50%, var(--gold) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-slogan {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--cream);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(45deg, var(--gold), var(--copper));
+            color: var(--noir);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--noir);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .cta-secondary::before {
+            background: var(--gold);
+        }
+
+        /* Stats Counter */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--cream);
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            position: relative;
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--noir) 0%, var(--charcoal) 100%);
+            z-index: 1;
+        }
+
+        .services .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-weight: 900;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--cream);
+            margin-bottom: 5rem;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: rgba(42, 42, 42, 0.6);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .service-card p {
+            color: var(--cream);
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--gold);
+            color: var(--noir);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .service-btn:hover {
+            background: var(--copper);
+            transform: translateX(5px);
+        }
+
+        /* Combos Section */
+        .combos {
+            padding: 6rem 5%;
+            background: var(--noir);
+        }
+
+        .combo-card {
+            max-width: 800px;
+            margin: 3rem auto;
+            background: linear-gradient(135deg, var(--charcoal), var(--noir));
+            padding: 3rem;
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .combo-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--noir);
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            transform: rotate(10deg);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .combo-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .combo-includes {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .combo-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .combo-item span {
+            font-size: 2rem;
+        }
+
+        .combo-pricing {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: var(--smoke);
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .savings {
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Barbers Section */
+        .barbers {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--noir) 100%);
+        }
+
+        .barbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 4rem auto 0;
+        }
+
+        .barber-card {
+            background: rgba(42, 42, 42, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            overflow: hidden;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .barber-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .barber-image {
+            width: 100%;
+            height: 350px;
+            background: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .barber-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .barber-card:hover .barber-image img {
+            transform: scale(1.1);
+        }
+
+        .barber-info {
+            padding: 2rem;
+        }
+
+        .barber-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .barber-specialty {
+            color: var(--cream);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .barber-experience {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .barber-phone {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+        }
+
+        .whatsapp-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ea952;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 5%;
+            background: var(--noir);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--charcoal);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.3));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-category {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.9);
+            padding: 1rem;
+            text-align: center;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-category {
+            transform: translateY(0);
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--noir) 100%);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 4rem auto 0;
+        }
+
+        .experience-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(42, 42, 42, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .experience-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .experience-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .experience-item p {
+            color: var(--cream);
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 8rem 5%;
+            background: var(--noir);
+        }
+
+        .reviews-carousel {
+            max-width: 1200px;
+            margin: 4rem auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.5s ease;
+        }
+
+        .review-card {
+            min-width: 350px;
+            background: rgba(42, 42, 42, 0.8);
+            padding: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-left: 4px solid var(--gold);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: var(--cream);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--noir);
+            font-size: 1.2rem;
+        }
+
+        .review-info h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .review-info p {
+            color: var(--smoke);
+            font-size: 0.9rem;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border: none;
+            color: var(--noir);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: var(--copper);
+            transform: scale(1.1);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--noir) 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 4rem auto 0;
+        }
+
+        .product-card {
+            background: rgba(42, 42, 42, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--cream);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            background: var(--noir);
+        }
+
+        .contact .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item-icon {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-top: 0.2rem;
+        }
+
+        .info-item-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .info-item-text p {
+            color: var(--cream);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            margin-top: 3rem;
+            height: 400px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--noir) 100%);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 4rem auto 0;
+        }
+
+        .faq-item {
+            background: rgba(42, 42, 42, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 2rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 2rem 1.5rem 2rem;
+        }
+
+        .faq-answer p {
+            color: var(--cream);
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--noir);
+            padding: 4rem 5%;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--cream);
+            opacity: 0.8;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.2);
+            color: var(--copper);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--cream);
+            opacity: 0.6;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--gold);
+            transition: all 0.3s;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stats {
+                gap: 2rem;
+            }
+
+            .review-card {
+                min-width: 300px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-razor">🪒</div>
+        <div class="loader-text">EL CLUB DE LA NAVAJA</div>
+    </div>
+
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/573228602458?text=Hola%2C%20quiero%20agendar%20una%20cita" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        💬
+    </a>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <p>🎉 ¡DESCUENTO ESPECIAL! Trae un amigo y ambos obtienen 10% OFF | Primera visita: 15% de descuento</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">La Navaja</div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#barberos">Barberos</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>El Club de la Navaja</h1>
+            <p class="hero-slogan">Más Que un Corte, una Experiencia</p>
+            <p class="hero-subtitle">Barbería Premium en Cúcuta | Desde 1995</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/573228602458?text=Hola%2C%20quiero%20agendar%20una%20cita" class="cta-button" target="_blank">Reserva tu Cita</a>
+                <a href="#servicios" class="cta-button cta-secondary">Ver Servicios</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Clientes Satisfechos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="28">0</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="3">0</div>
+                    <div class="stat-label">Barberos Expertos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2 class="section-title reveal">Nuestros Servicios</h2>
+            <p class="section-subtitle reveal">Experiencia Premium para el Caballero Moderno</p>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <span class="service-icon">✂️</span>
+                    <h3>Corte de Cabello</h3>
+                    <p>Cortes clásicos y modernos personalizados según tu estilo. Nuestros barberos expertos crean looks únicos que realzan tu personalidad y destacan tus mejores rasgos.</p>
+                    <div class="service-price">$20.000</div>
+                    <a href="https://wa.me/573228602458?text=Quiero%20agendar%20un%20corte%20de%20cabello" class="service-btn" target="_blank">Agendar Ahora</a>
+                </div>
+
+                <div class="service-card reveal">
+                    <span class="service-icon">🪒</span>
+                    <h3>Afeitado de Barba</h3>
+                    <p>Afeitado tradicional con toallas calientes, aceites premium y técnicas de barbería clásica para un acabado impecable. Disfruta de una experiencia relajante y profesional.</p>
+                    <div class="service-price">$10.000</div>
+                    <a href="https://wa.me/573228602458?text=Quiero%20agendar%20un%20afeitado%20de%20barba" class="service-btn" target="_blank">Agendar Ahora</a>
+                </div>
+
+                <div class="service-card reveal">
+                    <span class="service-icon">✨</span>
+                    <h3>Limpieza Facial</h3>
+                    <p>Tratamiento facial profundo que limpia, exfolia y revitaliza tu piel. Incluye mascarilla especializada y productos de alta calidad para resultados visibles.</p>
+                    <div class="service-price">$45.000</div>
+                    <a href="https://wa.me/573228602458?text=Quiero%20agendar%20una%20limpieza%20facial" class="service-btn" target="_blank">Agendar Ahora</a>
+                </div>
+
+                <div class="service-card reveal">
+                    <span class="service-icon">💆</span>
+                    <h3>Masajes Relajantes</h3>
+                    <p>Masajes terapéuticos de cuello, hombros y cuero cabelludo para aliviar el estrés del día. Complementa tu experiencia de barbería con total relajación.</p>
+                    <div class="service-price">$50.000</div>
+                    <a href="https://wa.me/573228602458?text=Quiero%20agendar%20un%20masaje" class="service-btn" target="_blank">Agendar Ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Combos Section -->
+    <section class="combos" id="combos">
+        <div class="container">
+            <h2 class="section-title reveal">Paquetes Especiales</h2>
+            <p class="section-subtitle reveal">Ahorra con Nuestros Combos Premium</p>
+            
+            <div class="combo-card reveal">
+                <div class="combo-badge">¡AHORRA!</div>
+                <h3>🌟 Combo Premium</h3>
+                <div class="combo-includes">
+                    <div class="combo-item">
+                        <span>✂️</span>
+                        <div>
+                            <strong>Corte de Cabello</strong>
+                            <p>Estilo personalizado</p>
+                        </div>
+                    </div>
+                    <div class="combo-item">
+                        <span>🪒</span>
+                        <div>
+                            <strong>Afeitado de Barba</strong>
+                            <p>Técnica tradicional</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="combo-pricing">
+                    <span class="old-price">$30.000</span>
+                    <span class="new-price">$25.000</span>
+                    <span class="savings">Ahorras $5.000</span>
+                </div>
+                <a href="https://wa.me/573228602458?text=Quiero%20el%20Combo%20Premium%20(Corte%20%2B%20Barba)" class="cta-button" target="_blank" style="margin-top: 2rem; width: 100%;">Reservar Combo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barbers Section -->
+    <section class="barbers" id="barberos">
+        <div class="container">
+            <h2 class="section-title reveal">Nuestros Maestros Barberos</h2>
+            <p class="section-subtitle reveal">Expertos con Años de Experiencia y Pasión</p>
+            
+            <div class="barbers-grid">
+                <div class="barber-card reveal">
+                    <div class="barber-image">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&h=400&fit=crop" alt="Carlos Mendoza">
+                    </div>
+                    <div class="barber-info">
+                        <h3 class="barber-name">Carlos Mendoza</h3>
+                        <p class="barber-specialty">Especialista en Fades & Diseños Modernos</p>
+                        <div class="barber-experience">
+                            <span>⭐</span>
+                            <span>8 años de experiencia</span>
+                        </div>
+                        <div class="barber-phone">
+                            <span>📱</span>
+                            <span>+57 321 456 7890</span>
+                        </div>
+                        <a href="https://wa.me/573214567890?text=Hola%20Carlos%2C%20quiero%20agendar%20una%20cita" class="whatsapp-btn" target="_blank">
+                            💬 Agendar con Carlos
+                        </a>
+                    </div>
+                </div>
+
+                <div class="barber-card reveal">
+                    <div class="barber-image">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&h=400&fit=crop" alt="Miguel Ángel Rojas">
+                    </div>
+                    <div class="barber-info">
+                        <h3 class="barber-name">Miguel Ángel Rojas</h3>
+                        <p class="barber-specialty">Maestro en Barbas Clásicas & Tradicionales</p>
+                        <div class="barber-experience">
+                            <span>⭐</span>
+                            <span>12 años de experiencia</span>
+                        </div>
+                        <div class="barber-phone">
+                            <span>📱</span>
+                            <span>+57 315 789 1234</span>
+                        </div>
+                        <a href="https://wa.me/573157891234?text=Hola%20Miguel%2C%20quiero%20agendar%20una%20cita" class="whatsapp-btn" target="_blank">
+                            💬 Agendar con Miguel
+                        </a>
+                    </div>
+                </div>
+
+                <div class="barber-card reveal">
+                    <div class="barber-image">
+                        <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop" alt="Andrés Villamizar">
+                    </div>
+                    <div class="barber-info">
+                        <h3 class="barber-name">Andrés Villamizar</h3>
+                        <p class="barber-specialty">Experto en Cortes Clásicos & Modernos</p>
+                        <div class="barber-experience">
+                            <span>⭐</span>
+                            <span>10 años de experiencia</span>
+                        </div>
+                        <div class="barber-phone">
+                            <span>📱</span>
+                            <span>+57 318 234 5678</span>
+                        </div>
+                        <a href="https://wa.me/573182345678?text=Hola%20Andrés%2C%20quiero%20agendar%20una%20cita" class="whatsapp-btn" target="_blank">
+                            💬 Agendar con Andrés
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <h2 class="section-title reveal">Galería de Trabajos</h2>
+            <p class="section-subtitle reveal">Nuestros Mejores Resultados</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="images/corte1.png" alt="Corte con diseño lateral" loading="lazy">
+                    <div class="gallery-category">Diseño Lateral Premium</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte2.png" alt="Fade con diseño" loading="lazy">
+                    <div class="gallery-category">Fade con Diseño</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte3.png" alt="Corte niño con diseño" loading="lazy">
+                    <div class="gallery-category">Corte Juvenil</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte4.png" alt="Fade clásico" loading="lazy">
+                    <div class="gallery-category">Fade Clásico</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte5.png" alt="Diseño artístico" loading="lazy">
+                    <div class="gallery-category">Diseño Artístico</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte6.png" alt="Diseño creativo" loading="lazy">
+                    <div class="gallery-category">Diseño Creativo</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte7.png" alt="Fade degradado" loading="lazy">
+                    <div class="gallery-category">Fade Degradado</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/fachada.png" alt="Fachada Club de la Navaja" loading="lazy">
+                    <div class="gallery-category">Nuestro Local</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/corte1.png" alt="Más trabajos" loading="lazy">
+                    <div class="gallery-category">Estilo Personalizado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experiencia">
+        <div class="container">
+            <h2 class="section-title reveal">La Experiencia Club de la Navaja</h2>
+            <p class="section-subtitle reveal">Más Allá de un Simple Corte</p>
+            
+            <div class="experience-grid">
+                <div class="experience-item reveal">
+                    <span class="experience-icon">☕</span>
+                    <h3>Bebidas Premium</h3>
+                    <p>Disfruta de café, jugos naturales y agua mientras esperas o durante tu servicio.</p>
+                </div>
+                <div class="experience-item reveal">
+                    <span class="experience-icon">📺</span>
+                    <h3>Entretenimiento</h3>
+                    <p>Sala de espera con TV y PlayStation 5 para que tu tiempo de espera sea agradable.</p>
+                </div>
+                <div class="experience-item reveal">
+                    <span class="experience-icon">🎵</span>
+                    <h3>Música Ambiente</h3>
+                    <p>Atmósfera relajante con selección musical cuidadosamente elegida.</p>
+                </div>
+                <div class="experience-item reveal">
+                    <span class="experience-icon">🏆</span>
+                    <h3>Atención VIP</h3>
+                    <p>Servicio personalizado y profesional en cada visita.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reseñas">
+        <div class="container">
+            <h2 class="section-title reveal">Lo Que Dicen Nuestros Clientes</h2>
+            <p class="section-subtitle reveal">Más de 5,000 Clientes Satisfechos</p>
+            
+            <div class="reviews-carousel">
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Excelente servicio, los barberos son muy profesionales y atentos. El ambiente es increíble, te hacen sentir como en casa. Totalmente recomendado!"</p>
+                        <div class="review-author">
+                            <div class="review-avatar">JM</div>
+                            <div class="review-info">
+                                <h4>Juan Manuel Pérez</h4>
+                                <p>Cliente desde 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"La mejor barbería de Cúcuta sin duda. Carlos es un artista con las tijeras, siempre salgo satisfecho. El combo de corte y barba es una ganga."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">DR</div>
+                            <div class="review-info">
+                                <h4>Diego Ramírez</h4>
+                                <p>Cliente desde 2019</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Llevo años viniendo y nunca me han decepcionado. El lugar está impecable, tienen PS5 mientras esperas y el café está delicioso. 100% recomendado."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">LG</div>
+                            <div class="review-info">
+                                <h4>Luis Gómez</h4>
+                                <p>Cliente desde 2018</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Miguel es un maestro con las barbas. La limpieza facial que me hicieron fue espectacular, mi piel se ve increíble. Servicio de primera."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">AM</div>
+                            <div class="review-info">
+                                <h4>Andrés Moreno</h4>
+                                <p>Cliente desde 2021</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Ambiente familiar y profesional. Mi hijo de 13 años también viene conmigo y le encanta. Los barberos son súper pacientes y talentosos."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">RS</div>
+                            <div class="review-info">
+                                <h4>Roberto Sánchez</h4>
+                                <p>Cliente desde 2017</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"El masaje que dan después del corte es relajante. Atención al detalle en todo momento. Definitivamente mi barbería favorita en la ciudad."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">FC</div>
+                            <div class="review-info">
+                                <h4>Fernando Castro</h4>
+                                <p>Cliente desde 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Precios justos para la calidad que ofrecen. El combo premium es excelente. Siempre hay que reservar porque está lleno, eso habla muy bien de ellos."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">MV</div>
+                            <div class="review-info">
+                                <h4>Mario Vargas</h4>
+                                <p>Cliente desde 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Andrés Villamizar es increíble, entiende exactamente lo que quieres. El lugar es muy limpio y profesional. Vale cada peso."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">JR</div>
+                            <div class="review-info">
+                                <h4>Jorge Reyes</h4>
+                                <p>Cliente desde 2019</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"La experiencia completa es genial. Desde que llegas te atienden súper bien. Los productos que venden también son de excelente calidad."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">CA</div>
+                            <div class="review-info">
+                                <h4>Camilo Arias</h4>
+                                <p>Cliente desde 2021</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Nunca había tenido un corte tan perfecto. Los barberos son artistas. El ambiente es masculino pero acogedor. Volveré siempre."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">SM</div>
+                            <div class="review-info">
+                                <h4>Santiago Mejía</h4>
+                                <p>Cliente desde 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Ubicación perfecta, fácil de llegar. Todos los barberos son excelentes, cualquiera que elijas hará un trabajo impecable. Muy profesionales."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">PA</div>
+                            <div class="review-info">
+                                <h4>Pablo Álvarez</h4>
+                                <p>Cliente desde 2018</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"El descuento por referido es genial. Traje a mi hermano y ambos quedamos felices. Servicio rápido y de calidad. No cambio esta barbería por nada."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">EC</div>
+                            <div class="review-info">
+                                <h4>Eduardo Cruz</h4>
+                                <p>Cliente desde 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"La limpieza facial cambió mi piel completamente. Los productos que usan son de primera. Todo el equipo es súper capacitado y amable."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">DF</div>
+                            <div class="review-info">
+                                <h4>Daniel Fernández</h4>
+                                <p>Cliente desde 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"Trabajo en oficina y necesito verme bien siempre. Aquí me aseguran un look profesional impecable. Puntualidad y calidad garantizada."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">GH</div>
+                            <div class="review-info">
+                                <h4>Gabriel Herrera</h4>
+                                <p>Cliente desde 2019</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"El mejor lugar para el cuidado masculino en Cúcuta. Servicio completo, ambiente agradable y precios accesibles. Mi barbería de confianza."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">VL</div>
+                            <div class="review-info">
+                                <h4>Víctor López</h4>
+                                <p>Cliente desde 2021</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevBtn">←</button>
+                    <button class="carousel-btn" id="nextBtn">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title reveal">Productos Premium</h2>
+            <p class="section-subtitle reveal">Cuidado Profesional en Casa</p>
+            
+            <div class="products-grid">
+                <div class="product-card reveal">
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Aceite para Barba</h3>
+                        <p class="product-description">Hidrata, suaviza y da brillo a tu barba. Aroma masculino y duradero.</p>
+                        <div class="product-price">$35.000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">💈</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Cera para Cabello</h3>
+                        <p class="product-description">Fijación fuerte y acabado natural. Ideal para estilos modernos.</p>
+                        <div class="product-price">$28.000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">🧼</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Shampoo Premium</h3>
+                        <p class="product-description">Limpieza profunda sin maltratar el cabello. Aroma fresco.</p>
+                        <div class="product-price">$32.000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Crema Corporal</h3>
+                        <p class="product-description">Hidratación completa para piel masculina. Absorción rápida.</p>
+                        <div class="product-price">$40.000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">🪒</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Kit de Afeitado</h3>
+                        <p class="product-description">Todo lo necesario para un afeitado perfecto en casa.</p>
+                        <div class="product-price">$65.000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-image">💧</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Loción Post-Afeitado</h3>
+                        <p class="product-description">Calma y protege la piel después del afeitado.</p>
+                        <div class="product-price">$30.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title reveal">Preguntas Frecuentes</h2>
+            <p class="section-subtitle reveal">Todo lo que Necesitas Saber</p>
+            
+            <div class="faq-container">
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        ¿Necesito cita previa?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Recomendamos agendar cita previa para garantizar tu horario preferido, pero también atendemos sin cita según disponibilidad. Puedes reservar por WhatsApp al 322 860 2458.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        ¿Cuáles son los métodos de pago?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Aceptamos efectivo, tarjetas débito/crédito, transferencias bancarias y todos los métodos de pago electrónicos más populares.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        ¿Atienden niños?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>¡Por supuesto! Atendemos desde los 12 años en adelante. Nuestros barberos tienen experiencia trabajando con jóvenes y hacemos que la experiencia sea divertida y cómoda.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        ¿Cuánto dura cada servicio?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Corte de cabello: 30-45 min | Barba: 20-30 min | Limpieza facial: 45-60 min | Masaje: 30-45 min | Combo: 50-70 min. Los tiempos pueden variar según la complejidad del trabajo.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        ¿Tienen estacionamiento?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, contamos con estacionamiento cercano y la zona tiene fácil acceso y parqueaderos públicos disponibles.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        ¿Ofrecen servicios a domicilio?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Actualmente solo atendemos en nuestro local donde tenemos todos los equipos y productos necesarios para brindarte la mejor experiencia. Consúltanos para eventos especiales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Showcase Section -->
+    <section class="location-showcase" style="padding: 8rem 5%; background: linear-gradient(180deg, var(--noir) 0%, var(--charcoal) 100%);">
+        <div class="container">
+            <h2 class="section-title reveal">Nuestro Local</h2>
+            <p class="section-subtitle reveal">Visítanos en la Quinta Oriental, Cúcuta</p>
+            
+            <div class="location-image-container reveal" style="max-width: 1200px; margin: 4rem auto; border: 3px solid var(--gold); box-shadow: 0 20px 60px rgba(0,0,0,0.5); overflow: hidden; position: relative;">
+                <img src="images/fachada.png" alt="Fachada Club de la Navaja" style="width: 100%; height: auto; display: block; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 3rem 2rem 2rem; color: white;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem;">Club de la Navaja Barber Shop</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">📍 Av. 11 E, Quinta Oriental, Cúcuta</p>
+                    <p style="font-size: 1.1rem; color: var(--gold);">⏰ Lunes a Domingo: 9:00 AM - 7:00 PM</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; max-width: 1200px; margin: 4rem auto 0;">
+                <div class="reveal" style="text-align: center; padding: 2rem; background: rgba(42, 42, 42, 0.6); border: 1px solid rgba(212, 175, 55, 0.3);">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">🏆</span>
+                    <h4 style="font-size: 1.5rem; color: var(--gold); margin-bottom: 1rem; font-family: 'Playfair Display', serif;">Instalaciones Premium</h4>
+                    <p style="color: var(--cream); line-height: 1.8;">Local moderno y cómodo con las mejores herramientas profesionales</p>
+                </div>
+                <div class="reveal" style="text-align: center; padding: 2rem; background: rgba(42, 42, 42, 0.6); border: 1px solid rgba(212, 175, 55, 0.3);">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">🅿️</span>
+                    <h4 style="font-size: 1.5rem; color: var(--gold); margin-bottom: 1rem; font-family: 'Playfair Display', serif;">Fácil Acceso</h4>
+                    <p style="color: var(--cream); line-height: 1.8;">Ubicación céntrica con estacionamiento cercano y transporte público</p>
+                </div>
+                <div class="reveal" style="text-align: center; padding: 2rem; background: rgba(42, 42, 42, 0.6); border: 1px solid rgba(212, 175, 55, 0.3);">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">✨</span>
+                    <h4 style="font-size: 1.5rem; color: var(--gold); margin-bottom: 1rem; font-family: 'Playfair Display', serif;">Ambiente Único</h4>
+                    <p style="color: var(--cream); line-height: 1.8;">Espacio diseñado para tu comodidad y una experiencia inolvidable</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title reveal">Visítanos</h2>
+            <p class="section-subtitle reveal">Tu Próxima Cita nos Espera</p>
+            
+            <div class="contact-content">
+                <div class="contact-info reveal">
+                    <h3>Información de Contacto</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-item-icon">📍</span>
+                        <div class="info-item-text">
+                            <h4>Ubicación</h4>
+                            <p>Av. 11 E, Quinta Oriental<br>Cúcuta, Norte de Santander</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-item-icon">📞</span>
+                        <div class="info-item-text">
+                            <h4>WhatsApp / Teléfono</h4>
+                            <p>+57 322 860 2458</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-item-icon">⏰</span>
+                        <div class="info-item-text">
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Domingo<br>9:00 AM - 7:00 PM<br><strong>Jornada Continua</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-item-icon">🌐</span>
+                        <div class="info-item-text">
+                            <h4>Redes Sociales</h4>
+                            <p><a href="https://www.facebook.com/profile.php?id=100069418869724" target="_blank" style="color: var(--gold);">Facebook</a></p>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.2037845825315!2d-72.4907132!3d7.8986773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e664500309b944f%3A0xcfe10417e9d77060!2sClub%20de%20la%20Navaja!5e0!3m2!1sen!2sco!4v1234567890" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal" style="background: rgba(42, 42, 42, 0.6); padding: 3rem; border: 1px solid rgba(212, 175, 55, 0.2);">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 2rem;">Agenda tu Cita</h3>
+                    <p style="color: var(--cream); margin-bottom: 2rem; opacity: 0.9;">Completa el formulario y te contactaremos en WhatsApp</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">Nombre Completo</label>
+                            <input type="text" required style="width: 100%; padding: 1rem; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--cream);">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">Teléfono / WhatsApp</label>
+                            <input type="tel" required style="width: 100%; padding: 1rem; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--cream);">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">Servicio</label>
+                            <select required style="width: 100%; padding: 1rem; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--cream);">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="corte">Corte de Cabello - $20.000</option>
+                                <option value="barba">Afeitado de Barba - $10.000</option>
+                                <option value="limpieza">Limpieza Facial - $45.000</option>
+                                <option value="masaje">Masaje - $50.000</option>
+                                <option value="combo">Combo Premium - $25.000</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">Barbero Preferido (Opcional)</label>
+                            <select style="width: 100%; padding: 1rem; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--cream);">
+                                <option value="">Sin preferencia</option>
+                                <option value="carlos">Carlos Mendoza</option>
+                                <option value="miguel">Miguel Ángel Rojas</option>
+                                <option value="andres">Andrés Villamizar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">Fecha y Hora Preferida</label>
+                            <input type="datetime-local" style="width: 100%; padding: 1rem; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--cream);">
+                        </div>
+
+                        <button type="submit" class="submit-btn" style="width: 100%; padding: 1.2rem; background: linear-gradient(45deg, var(--gold), var(--copper)); color: var(--noir); border: none; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;">
+                            Enviar Solicitud por WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>El Club de la Navaja</h3>
+                <p>Más de 28 años transformando estilos en Cúcuta. Tradición, calidad y pasión en cada corte.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=100069418869724" target="_blank" aria-label="Facebook">📘</a>
+                    <a href="https://wa.me/573228602458" target="_blank" aria-label="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <a href="#servicios">Corte de Cabello</a>
+                <a href="#servicios">Afeitado de Barba</a>
+                <a href="#servicios">Limpieza Facial</a>
+                <a href="#servicios">Masajes</a>
+                <a href="#combos">Combos Especiales</a>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#barberos">Nuestros Barberos</a>
+                <a href="#galeria">Galería</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="footer-section">
+                <h3>Horario</h3>
+                <p>Lunes - Domingo<br>9:00 AM - 7:00 PM<br>Jornada Continua</p>
+                <p style="margin-top: 1rem;"><strong>Tel:</strong> +57 322 860 2458</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 El Club de la Navaja | Diseñado con ❤️ en Cúcuta</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 100;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+
+        function revealOnScroll() {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.stat-number');
+        let hasAnimated = false;
+
+        function animateCounters() {
+            if (hasAnimated) return;
+            
+            const heroSection = document.querySelector('.hero');
+            const heroTop = heroSection.getBoundingClientRect().top;
+            
+            if (heroTop < window.innerHeight) {
+                hasAnimated = true;
+                
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const increment = target / 100;
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.ceil(current);
+                            setTimeout(updateCounter, 20);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+
+                    updateCounter();
+                });
+            }
+        }
+
+        window.addEventListener('scroll', animateCounters);
+        animateCounters();
+
+        // Reviews Carousel
+        const track = document.getElementById('reviewsTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        const cardWidth = 350 + 32; // card width + gap
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            const maxIndex = track.children.length - 3;
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateCarousel();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            }
+        });
+
+        // Auto-scroll reviews
+        setInterval(() => {
+            const maxIndex = track.children.length - 3;
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            updateCarousel();
+        }, 5000);
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nombre = contactForm.querySelector('input[type="text"]').value;
+            const telefono = contactForm.querySelector('input[type="tel"]').value;
+            const servicio = contactForm.querySelector('select').value;
+            const barbero = contactForm.querySelectorAll('select')[1].value;
+            const fecha = contactForm.querySelector('input[type="datetime-local"]').value;
+
+            let mensaje = `Hola, soy ${nombre}. Quiero agendar una cita.%0A`;
+            mensaje += `Servicio: ${servicio}%0A`;
+            if (barbero) mensaje += `Barbero preferido: ${barbero}%0A`;
+            if (fecha) mensaje += `Fecha preferida: ${fecha}%0A`;
+            mensaje += `Mi número: ${telefono}`;
+
+            window.open(`https://wa.me/573228602458?text=${mensaje}`, '_blank');
+            
+            contactForm.reset();
+        });
+
+        // Service Cards 3D Effect
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        serviceCards.forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Responsive carousel for mobile
+        function checkCarouselResponsive() {
+            if (window.innerWidth <= 768) {
+                currentIndex = 0;
+                updateCarousel();
+            }
+        }
+
+        window.addEventListener('resize', checkCarouselResponsive);
+    </script>
+</body>
+</html>
